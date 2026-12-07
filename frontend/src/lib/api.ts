@@ -1,4 +1,5 @@
 import type {
+  AeroLapSimResponse,
   Compound,
   ConstructorsProjectionResponse,
   ConstructorStanding,
@@ -8,11 +9,14 @@ import type {
   LapTimePredictResponse,
   MetricsApiResponse,
   NextRacePlannerResponse,
+  OptimizationBenchmarkResponse,
   RainfallMode,
   RegEra,
   SafetyCarPredictResponse,
   StrategyComparisonResponse,
   TyreDegResponse,
+  VisionAnalyzeResponse,
+  VisionEvalResponse,
   WhatIfResponse,
 } from "./types";
 
@@ -148,4 +152,46 @@ export const api = {
 
   constructorsDevelopment: (reg_era: RegEra = "2022-2025") =>
     apiFetch<DevelopmentTrajectoryResponse>(`/api/constructors/development?reg_era=${reg_era}`),
+
+  aeroLapSim: (body: {
+    circuit: string;
+    era: "2018-2025" | "2022-2025" | "2026";
+    theta_f: number;
+    theta_r: number;
+    eta_c: number;
+    alpha: number;
+    ambient_temp_c?: number;
+  }) =>
+    apiFetch<AeroLapSimResponse>("/api/aero/lapsim", {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
+
+  optimizationBenchmark: () =>
+    apiFetch<OptimizationBenchmarkResponse>("/api/optimization/benchmark"),
+
+  optimizationRun: (body: {
+    circuit: string;
+    era: "2018-2025" | "2022-2025" | "2026";
+    budget: number;
+    n_seeds: number;
+  }) =>
+    apiFetch<OptimizationBenchmarkResponse>("/api/optimization/run", {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
+
+  visionAnalyze: (body: {
+    image_base64?: string | null;
+    demo_scenario?: string;
+    era: "2018-2025" | "2022-2025" | "2026";
+    quality_threshold?: number;
+    include_preview?: boolean;
+  }) =>
+    apiFetch<VisionAnalyzeResponse>("/api/vision/analyze", {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
+
+  visionEval: () => apiFetch<VisionEvalResponse>("/api/vision/eval"),
 };

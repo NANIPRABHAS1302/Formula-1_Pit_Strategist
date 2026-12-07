@@ -3,13 +3,16 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Activity, Compass, Flag, Gauge, Layers, Trophy } from "lucide-react";
+import { Activity, Compass, Cpu, Eye, Flag, Gauge, Layers, Trophy, Wind } from "lucide-react";
 import { api } from "@/lib/api";
 
 const NAV_ITEMS = [
   { href: "/", label: "Pit Wall", icon: Flag },
   { href: "/strategy", label: "Strategy Lab", icon: Layers },
-  { href: "/telemetry", label: "Telemetry & SHAP", icon: Gauge },
+  { href: "/telemetry", label: "Telemetry", icon: Gauge },
+  { href: "/aero", label: "Aero & Thermal", icon: Wind },
+  { href: "/optimization", label: "Soft Opt", icon: Cpu },
+  { href: "/vision", label: "Vision CV", icon: Eye },
   { href: "/planner", label: "Next Race", icon: Compass },
   { href: "/constructors", label: "Constructors", icon: Trophy },
 ];

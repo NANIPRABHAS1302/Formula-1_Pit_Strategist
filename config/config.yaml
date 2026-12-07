@@ -1,0 +1,67 @@
+project:
+  name: Formula-1_Pit_Strategist
+  version: "1.0.0"
+  random_seed: 42
+
+data:
+  openf1_base_url: "https://api.openf1.org/v1"
+  jolpica_base_url: "https://api.jolpi.ca/ergast/f1"
+  user_agent: "Formula1PitStrategist/1.0 (https://github.com/NANIPRABHAS1302/Formula-1_Pit_Strategist)"
+  rate_limit_per_sec: 2.5
+  rate_limit_per_min: 28
+  seasons: [2023, 2024, 2025]
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  sample_dir: "data/sample"
+  processed_dataset: "data/processed/f1_laps_features.parquet"
+  sample_dataset: "data/sample/sample_race_laps.parquet"
+  sample_json: "data/sample/sample_race_laps.json"
+
+features:
+  max_clean_lap_ratio: 1.07
+  min_lap_number: 2
+  dirty_air_gap_threshold_sec: 1.2
+  rolling_upgrade_window: 3
+  reg_era_cutoff_year: 2026
+
+models:
+  artifacts_dir: "backend/models"
+  reports_path: "reports/metrics.json"
+  lap_time_test_season: 2025
+  n_group_splits: 5
+  lightgbm:
+    n_estimators: 350
+    learning_rate: 0.05
+    num_leaves: 31
+    subsample: 0.85
+    colsample_bytree: 0.85
+    random_state: 42
+  xgboost:
+    n_estimators: 350
+    learning_rate: 0.05
+    max_depth: 6
+    subsample: 0.85
+    colsample_bytree: 0.85
+    random_state: 42
+  safety_car:
+    calibration_method: "sigmoid"
+    n_splits: 5
+
+rl:
+  total_timesteps: 120000
+  learning_rate: 0.0003
+  n_steps: 1024
+  batch_size: 128
+  gamma: 0.999
+  gae_lambda: 0.97
+  clip_range: 0.2
+  ent_coef: 0.008
+  eval_seeds: 100
+  model_path: "backend/models/ppo_pit_strategist.zip"
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  cors_origins:
+    - "http://localhost:3000"
+    - "http://127.0.0.1:3000"

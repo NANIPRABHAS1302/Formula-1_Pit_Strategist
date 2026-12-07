@@ -145,3 +145,36 @@ class HealthResponse(BaseModel):
     circuits_count: int
     metrics_available: bool
     metrics_summary: dict[str, Any]
+
+
+class AeroLapSimRequest(BaseModel):
+    circuit: str = Field(default="bahrain", description="Circuit key")
+    era: Literal["2018-2025", "2022-2025", "2026"] = "2026"
+    theta_f: float = Field(default=0.5, ge=0.0, le=1.0)
+    theta_r: float = Field(default=0.5, ge=0.0, le=1.0)
+    eta_c: float = Field(default=0.55, ge=0.0, le=1.0)
+    alpha: float = Field(default=0.80, ge=0.0, le=1.0)
+    ambient_temp_c: float | None = Field(default=None, ge=5.0, le=50.0)
+
+
+class OptimizationRunRequest(BaseModel):
+    circuit: str = "bahrain"
+    era: Literal["2018-2025", "2022-2025", "2026"] = "2026"
+    budget: int = Field(default=120, ge=30, le=400)
+    n_seeds: int = Field(default=5, ge=1, le=30)
+    algorithms: list[Literal["GA", "PSO", "ABC", "DE", "CMA-ES", "Random"]] | None = None
+
+
+class VisionAnalyzeRequest(BaseModel):
+    image_base64: str | None = Field(default=None, description="Base64-encoded PNG/JPEG onboard frame")
+    demo_scenario: Literal[
+        "clean_drs_straight",
+        "2026_active_straight",
+        "apex_corner",
+        "braking_zone",
+        "blurred_wet_spray",
+        "glare_overexposed",
+    ] = "clean_drs_straight"
+    era: Literal["2018-2025", "2022-2025", "2026"] = "2026"
+    quality_threshold: float = Field(default=0.52, ge=0.1, le=0.95)
+    include_preview: bool = True

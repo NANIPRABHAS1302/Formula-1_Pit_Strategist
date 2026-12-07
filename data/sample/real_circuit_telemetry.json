@@ -1,0 +1,597 @@
+{
+  "data_source": "kaggle_1950_2026_plus_race_events",
+  "min_year": 2018,
+  "max_year": 2026,
+  "total_races": 193,
+  "total_laps": 212200,
+  "sc_laps_tagged": 13627,
+  "vsc_laps_tagged": 4142,
+  "red_flag_laps_tagged": 540,
+  "circuit_pit_loss_sec": {
+    "albert_park": 18.75,
+    "americas": 24.22,
+    "bahrain": 24.88,
+    "baku": 20.77,
+    "catalunya": 22.36,
+    "hockenheimring": 20.62,
+    "hungaroring": 21.97,
+    "imola": 30.48,
+    "interlagos": 23.56,
+    "istanbul": 23.65,
+    "jeddah": 21.41,
+    "losail": 28.54,
+    "madring": 31.44,
+    "marina_bay": 29.46,
+    "miami": 22.43,
+    "monaco": 24.56,
+    "monza": 24.72,
+    "mugello": 22.85,
+    "nurburgring": 22.7,
+    "portimao": 26.18,
+    "red_bull_ring": 21.74,
+    "ricard": 30.67,
+    "rodriguez": 22.74,
+    "sepang": 28.22,
+    "shanghai": 23.05,
+    "silverstone": 28.95,
+    "sochi": 30.1,
+    "spa": 23.33,
+    "suzuka": 23.69,
+    "vegas": 21.58,
+    "villeneuve": 23.98,
+    "yas_marina": 21.97,
+    "zandvoort": 19.61,
+    "melbourne": 18.75,
+    "austin": 24.22,
+    "barcelona": 22.36,
+    "singapore": 29.46,
+    "las_vegas": 21.58,
+    "abu_dhabi": 21.97
+  },
+  "circuit_sc_rate": {
+    "albert_park": 0.571,
+    "bahrain": 0.667,
+    "shanghai": 0.6,
+    "baku": 0.625,
+    "catalunya": 0.444,
+    "monaco": 0.5,
+    "villeneuve": 0.714,
+    "ricard": 0.5,
+    "red_bull_ring": 0.455,
+    "silverstone": 0.8,
+    "hockenheimring": 1.0,
+    "hungaroring": 0.111,
+    "spa": 0.778,
+    "monza": 0.556,
+    "marina_bay": 0.571,
+    "sochi": 0.5,
+    "suzuka": 0.714,
+    "americas": 0.25,
+    "rodriguez": 0.5,
+    "interlagos": 0.75,
+    "yas_marina": 0.375,
+    "mugello": 1.0,
+    "nurburgring": 1.0,
+    "portimao": 0.5,
+    "imola": 0.8,
+    "istanbul": 0.0,
+    "zandvoort": 0.667,
+    "losail": 0.75,
+    "jeddah": 1.0,
+    "miami": 0.6,
+    "vegas": 0.333,
+    "madring": 0.0,
+    "sepang": 1.0,
+    "melbourne": 0.571,
+    "austin": 0.25,
+    "barcelona": 0.444,
+    "singapore": 0.571,
+    "las_vegas": 0.333,
+    "abu_dhabi": 0.375
+  },
+  "constructor_mechanical_dnf_rate": {
+    "alfa": 0.1364,
+    "alphatauri": 0.1136,
+    "alpine": 0.1473,
+    "aston_martin": 0.1749,
+    "audi": 0.15,
+    "cadillac": 0.4,
+    "ferrari": 0.1027,
+    "haas": 0.1116,
+    "mclaren": 0.0759,
+    "mercedes": 0.0804,
+    "rb": 0.125,
+    "red_bull": 0.0893,
+    "sauber": 0.125,
+    "williams": 0.1973
+  },
+  "standings_by_year": {
+    "2025": [
+      {
+        "position": 1,
+        "constructorRef": "mclaren",
+        "constructor": "McLaren",
+        "points": 833.0,
+        "constructor_results_points": 833.0,
+        "wins": 14,
+        "drivers": [
+          "NOR",
+          "PIA"
+        ],
+        "driver_refs": [
+          "norris",
+          "piastri"
+        ],
+        "driver_points": {
+          "norris": 423.0,
+          "piastri": 410.0
+        },
+        "base_pace_offset": -0.76,
+        "upgrade_pace_delta": -1.075,
+        "mechanical_dnf_rate": 0.0759
+      },
+      {
+        "position": 2,
+        "constructorRef": "mercedes",
+        "constructor": "Mercedes",
+        "points": 469.0,
+        "constructor_results_points": 469.0,
+        "wins": 2,
+        "drivers": [
+          "ANT",
+          "RUS"
+        ],
+        "driver_refs": [
+          "antonelli",
+          "russell"
+        ],
+        "driver_points": {
+          "antonelli": 150.0,
+          "russell": 319.0
+        },
+        "base_pace_offset": -0.327,
+        "upgrade_pace_delta": 0.379,
+        "mechanical_dnf_rate": 0.0804
+      },
+      {
+        "position": 3,
+        "constructorRef": "red_bull",
+        "constructor": "Red Bull",
+        "points": 451.0,
+        "constructor_results_points": 451.0,
+        "wins": 8,
+        "drivers": [
+          "VER",
+          "TSU"
+        ],
+        "driver_refs": [
+          "max_verstappen",
+          "tsunoda"
+        ],
+        "driver_points": {
+          "max_verstappen": 421.0,
+          "tsunoda": 33.0
+        },
+        "base_pace_offset": -0.262,
+        "upgrade_pace_delta": 0.39,
+        "mechanical_dnf_rate": 0.0893
+      },
+      {
+        "position": 4,
+        "constructorRef": "ferrari",
+        "constructor": "Ferrari",
+        "points": 398.0,
+        "constructor_results_points": 398.0,
+        "wins": 0,
+        "drivers": [
+          "HAM",
+          "LEC"
+        ],
+        "driver_refs": [
+          "hamilton",
+          "leclerc"
+        ],
+        "driver_points": {
+          "hamilton": 156.0,
+          "leclerc": 242.0
+        },
+        "base_pace_offset": -0.315,
+        "upgrade_pace_delta": 0.846,
+        "mechanical_dnf_rate": 0.1027
+      },
+      {
+        "position": 5,
+        "constructorRef": "williams",
+        "constructor": "Williams",
+        "points": 137.0,
+        "constructor_results_points": 137.0,
+        "wins": 0,
+        "drivers": [
+          "ALB",
+          "SAI"
+        ],
+        "driver_refs": [
+          "albon",
+          "sainz"
+        ],
+        "driver_points": {
+          "albon": 73.0,
+          "sainz": 64.0
+        },
+        "base_pace_offset": 0.061,
+        "upgrade_pace_delta": -0.231,
+        "mechanical_dnf_rate": 0.1973
+      },
+      {
+        "position": 6,
+        "constructorRef": "rb",
+        "constructor": "RB F1 Team",
+        "points": 92.0,
+        "constructor_results_points": 92.0,
+        "wins": 0,
+        "drivers": [
+          "HAD",
+          "LAW"
+        ],
+        "driver_refs": [
+          "hadjar",
+          "lawson"
+        ],
+        "driver_points": {
+          "hadjar": 51.0,
+          "lawson": 38.0
+        },
+        "base_pace_offset": -0.071,
+        "upgrade_pace_delta": -0.979,
+        "mechanical_dnf_rate": 0.125
+      },
+      {
+        "position": 7,
+        "constructorRef": "aston_martin",
+        "constructor": "Aston Martin",
+        "points": 89.0,
+        "constructor_results_points": 89.0,
+        "wins": 0,
+        "drivers": [
+          "ALO",
+          "STR"
+        ],
+        "driver_refs": [
+          "alonso",
+          "stroll"
+        ],
+        "driver_points": {
+          "alonso": 56.0,
+          "stroll": 33.0
+        },
+        "base_pace_offset": 0.198,
+        "upgrade_pace_delta": -0.749,
+        "mechanical_dnf_rate": 0.1749
+      },
+      {
+        "position": 8,
+        "constructorRef": "haas",
+        "constructor": "Haas F1 Team",
+        "points": 79.0,
+        "constructor_results_points": 79.0,
+        "wins": 0,
+        "drivers": [
+          "BEA",
+          "OCO"
+        ],
+        "driver_refs": [
+          "bearman",
+          "ocon"
+        ],
+        "driver_points": {
+          "bearman": 41.0,
+          "ocon": 38.0
+        },
+        "base_pace_offset": 0.261,
+        "upgrade_pace_delta": 0.221,
+        "mechanical_dnf_rate": 0.1116
+      },
+      {
+        "position": 9,
+        "constructorRef": "sauber",
+        "constructor": "Sauber",
+        "points": 70.0,
+        "constructor_results_points": 70.0,
+        "wins": 0,
+        "drivers": [
+          "BOR",
+          "HUL"
+        ],
+        "driver_refs": [
+          "bortoleto",
+          "hulkenberg"
+        ],
+        "driver_points": {
+          "bortoleto": 19.0,
+          "hulkenberg": 51.0
+        },
+        "base_pace_offset": 0.406,
+        "upgrade_pace_delta": 0.318,
+        "mechanical_dnf_rate": 0.125
+      },
+      {
+        "position": 10,
+        "constructorRef": "alpine",
+        "constructor": "Alpine F1 Team",
+        "points": 22.0,
+        "constructor_results_points": 22.0,
+        "wins": 0,
+        "drivers": [
+          "GAS",
+          "COL"
+        ],
+        "driver_refs": [
+          "gasly",
+          "colapinto"
+        ],
+        "driver_points": {
+          "gasly": 22.0,
+          "colapinto": 0.0
+        },
+        "base_pace_offset": 0.357,
+        "upgrade_pace_delta": -0.457,
+        "mechanical_dnf_rate": 0.1473
+      }
+    ],
+    "2026": [
+      {
+        "position": 1,
+        "constructorRef": "mercedes",
+        "constructor": "Mercedes",
+        "points": 652.0,
+        "constructor_results_points": 652.0,
+        "wins": 12,
+        "drivers": [
+          "ANT",
+          "RUS"
+        ],
+        "driver_refs": [
+          "antonelli",
+          "russell"
+        ],
+        "driver_points": {
+          "antonelli": 390.0,
+          "russell": 262.0
+        },
+        "base_pace_offset": -1.23,
+        "upgrade_pace_delta": 0.217,
+        "mechanical_dnf_rate": 0.0804
+      },
+      {
+        "position": 2,
+        "constructorRef": "ferrari",
+        "constructor": "Ferrari",
+        "points": 510.0,
+        "constructor_results_points": 510.0,
+        "wins": 2,
+        "drivers": [
+          "HAM",
+          "LEC"
+        ],
+        "driver_refs": [
+          "hamilton",
+          "leclerc"
+        ],
+        "driver_points": {
+          "hamilton": 261.0,
+          "leclerc": 249.0
+        },
+        "base_pace_offset": -1.134,
+        "upgrade_pace_delta": 0.362,
+        "mechanical_dnf_rate": 0.1027
+      },
+      {
+        "position": 3,
+        "constructorRef": "red_bull",
+        "constructor": "Red Bull",
+        "points": 415.0,
+        "constructor_results_points": 415.0,
+        "wins": 3,
+        "drivers": [
+          "VER",
+          "HAD"
+        ],
+        "driver_refs": [
+          "max_verstappen",
+          "hadjar"
+        ],
+        "driver_points": {
+          "max_verstappen": 279.0,
+          "hadjar": 122.0
+        },
+        "base_pace_offset": -0.99,
+        "upgrade_pace_delta": 0.428,
+        "mechanical_dnf_rate": 0.0893
+      },
+      {
+        "position": 4,
+        "constructorRef": "mclaren",
+        "constructor": "McLaren",
+        "points": 398.0,
+        "constructor_results_points": 398.0,
+        "wins": 3,
+        "drivers": [
+          "NOR",
+          "PIA"
+        ],
+        "driver_refs": [
+          "norris",
+          "piastri"
+        ],
+        "driver_points": {
+          "norris": 246.0,
+          "piastri": 152.0
+        },
+        "base_pace_offset": -1.032,
+        "upgrade_pace_delta": 0.759,
+        "mechanical_dnf_rate": 0.0759
+      },
+      {
+        "position": 5,
+        "constructorRef": "rb",
+        "constructor": "RB F1 Team",
+        "points": 114.0,
+        "constructor_results_points": 114.0,
+        "wins": 0,
+        "drivers": [
+          "LIN",
+          "LAW"
+        ],
+        "driver_refs": [
+          "arvid_lindblad",
+          "lawson"
+        ],
+        "driver_points": {
+          "arvid_lindblad": 38.0,
+          "lawson": 89.0
+        },
+        "base_pace_offset": -0.185,
+        "upgrade_pace_delta": -0.515,
+        "mechanical_dnf_rate": 0.125
+      },
+      {
+        "position": 6,
+        "constructorRef": "alpine",
+        "constructor": "Alpine F1 Team",
+        "points": 69.0,
+        "constructor_results_points": 69.0,
+        "wins": 0,
+        "drivers": [
+          "COL",
+          "GAS"
+        ],
+        "driver_refs": [
+          "colapinto",
+          "gasly"
+        ],
+        "driver_points": {
+          "colapinto": 27.0,
+          "gasly": 42.0
+        },
+        "base_pace_offset": 0.0,
+        "upgrade_pace_delta": 0.341,
+        "mechanical_dnf_rate": 0.1473
+      },
+      {
+        "position": 7,
+        "constructorRef": "haas",
+        "constructor": "Haas F1 Team",
+        "points": 31.0,
+        "constructor_results_points": 31.0,
+        "wins": 0,
+        "drivers": [
+          "BEA",
+          "OCO"
+        ],
+        "driver_refs": [
+          "bearman",
+          "ocon"
+        ],
+        "driver_points": {
+          "bearman": 23.0,
+          "ocon": 7.0
+        },
+        "base_pace_offset": 0.607,
+        "upgrade_pace_delta": 0.406,
+        "mechanical_dnf_rate": 0.1116
+      },
+      {
+        "position": 8,
+        "constructorRef": "audi",
+        "constructor": "Audi",
+        "points": 28.0,
+        "constructor_results_points": 28.0,
+        "wins": 0,
+        "drivers": [
+          "BOR",
+          "HUL"
+        ],
+        "driver_refs": [
+          "bortoleto",
+          "hulkenberg"
+        ],
+        "driver_points": {
+          "bortoleto": 14.0,
+          "hulkenberg": 14.0
+        },
+        "base_pace_offset": 0.0,
+        "upgrade_pace_delta": -0.16,
+        "mechanical_dnf_rate": 0.15
+      },
+      {
+        "position": 9,
+        "constructorRef": "williams",
+        "constructor": "Williams",
+        "points": 12.0,
+        "constructor_results_points": 12.0,
+        "wins": 0,
+        "drivers": [
+          "ALB",
+          "SAI"
+        ],
+        "driver_refs": [
+          "albon",
+          "sainz"
+        ],
+        "driver_points": {
+          "albon": 5.0,
+          "sainz": 7.0
+        },
+        "base_pace_offset": 0.934,
+        "upgrade_pace_delta": 0.388,
+        "mechanical_dnf_rate": 0.1973
+      },
+      {
+        "position": 10,
+        "constructorRef": "aston_martin",
+        "constructor": "Aston Martin",
+        "points": 7.0,
+        "constructor_results_points": 7.0,
+        "wins": 0,
+        "drivers": [
+          "ALO",
+          "STR"
+        ],
+        "driver_refs": [
+          "alonso",
+          "stroll"
+        ],
+        "driver_points": {
+          "alonso": 7.0,
+          "stroll": 0.0
+        },
+        "base_pace_offset": 1.873,
+        "upgrade_pace_delta": -0.724,
+        "mechanical_dnf_rate": 0.1749
+      },
+      {
+        "position": 11,
+        "constructorRef": "cadillac",
+        "constructor": "Cadillac F1 Team",
+        "points": 0.0,
+        "constructor_results_points": 0.0,
+        "wins": 0,
+        "drivers": [
+          "BOT",
+          "PER"
+        ],
+        "driver_refs": [
+          "bottas",
+          "perez"
+        ],
+        "driver_points": {
+          "bottas": 0.0,
+          "perez": 0.0
+        },
+        "base_pace_offset": 2.082,
+        "upgrade_pace_delta": -0.243,
+        "mechanical_dnf_rate": 0.4
+      }
+    ]
+  }
+}

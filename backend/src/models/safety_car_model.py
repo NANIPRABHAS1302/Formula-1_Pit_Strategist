@@ -13,6 +13,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
 from src.features.engineering import (
+    REG_ERA_TO_ID,
     SAFETY_CAR_FEATURE_COLS,
     STREET_CIRCUITS,
     build_safety_car_lap_table,
@@ -21,7 +22,7 @@ from src.features.engineering import (
 
 
 class SafetyCarModelBundle:
-    """Calibrated Safety Car / VSC probability classifier."""
+    """Calibrated Safety Car / VSC / Red Flag probability classifier."""
 
     def __init__(
         self,
@@ -29,11 +30,15 @@ class SafetyCarModelBundle:
         feature_cols: list[str],
         metrics: dict[str, Any],
         calibration_bins: list[dict[str, float]],
+        circuit_priors: dict[str, float] | None = None,
+        global_prior: float = 0.06,
     ) -> None:
         self.model = model
         self.feature_cols = feature_cols
         self.metrics = metrics
         self.calibration_bins = calibration_bins
+        self.circuit_priors = circuit_priors or {}
+        self.global_prior = global_prior
 
     def predict_proba_lap(self, payload: dict[str, Any]) -> dict[str, float]:
         circuit = str(payload.get("circuit", "bahrain")).lower()
@@ -57,13 +62,15 @@ class SafetyCarModelBundle:
             "close_pack_ratio": close_pack_ratio,
             "mean_tyre_age": mean_tyre_age,
             "pit_window_active": pit_window_active,
+            "reg_era_id": REG_ERA_TO_ID.get(reg_era, 1),
             "is_2026_era": int(reg_era == "2026"),
+            "circuit_sc_prior": float(self.circuit_priors.get(circuit, self.global_prior)),
         }
         X_df = pd.DataFrame([row])[self.feature_cols]
         lap_prob = float(np.clip(self.model.predict_proba(X_df)[0, 1], 0.002, 0.95))
         remaining_laps = max(1, total_laps - lap_number)
         race_remaining_prob = float(1.0 - (1.0 - lap_prob) ** min(remaining_laps, 25))
-        vsc_share = 0.36
+        vsc_share = 0.34
         return {
             "lap_sc_vsc_probability": round(lap_prob, 4),
             "lap_sc_probability": round(lap_prob * (1.0 - vsc_share), 4),
@@ -83,12 +90,15 @@ class SafetyCarModelBundle:
 
 def train_safety_car_model(
     engineered_df: pd.DataFrame,
-    test_season: int = 2025,
+    test_season: int = 2026,
     calibration_method: str = "sigmoid",
 ) -> SafetyCarModelBundle:
-    """Train calibrated Safety Car / VSC classifier with strict season holdout."""
+    """Train calibrated Safety Car / VSC / Red Flag classifier with strict season holdout."""
     sc_df = build_safety_car_lap_table(engineered_df)
     train_df, test_df = get_season_holdout_split(sc_df, test_season=test_season)
+
+    actual_test_season = int(test_df["season"].max())
+    train_seasons = sorted(int(s) for s in train_df["season"].unique())
 
     X_train = train_df[SAFETY_CAR_FEATURE_COLS]
     y_train = train_df["target_sc_event"].values
@@ -98,11 +108,11 @@ def train_safety_car_model(
     base = Pipeline(
         steps=[
             ("scaler", StandardScaler()),
-            ("clf", LogisticRegression(C=0.4, max_iter=500, random_state=42)),
+            ("clf", LogisticRegression(C=0.4, max_iter=600, random_state=42)),
         ]
     )
     method = "sigmoid" if calibration_method not in {"sigmoid", "isotonic"} else calibration_method
-    calibrated = CalibratedClassifierCV(estimator=base, method=method, cv=3)
+    calibrated = CalibratedClassifierCV(estimator=base, method=method, cv=5)
     calibrated.fit(X_train, y_train)
 
     probs = np.clip(calibrated.predict_proba(X_test)[:, 1], 1e-5, 1.0 - 1e-5)
@@ -118,8 +128,25 @@ def train_safety_car_model(
         for t, p in zip(prob_true, prob_pred)
     ]
 
+    # Store training-only circuit SC priors for zero-leakage inference
+    circuit_priors = train_df.groupby("circuit")["target_sc_event"].mean().to_dict()
+    alias_map = {
+        "albert_park": "melbourne",
+        "americas": "austin",
+        "catalunya": "barcelona",
+        "marina_bay": "singapore",
+        "vegas": "las_vegas",
+        "yas_marina": "abu_dhabi",
+    }
+    priors = {str(k): float(v) for k, v in circuit_priors.items()}
+    for cref, short in alias_map.items():
+        if cref in priors and short not in priors:
+            priors[short] = priors[cref]
+
     metrics = {
         "calibration_method": method,
+        "train_seasons": train_seasons,
+        "test_season": actual_test_season,
         "brier_score": round(brier, 5),
         "baseline_brier_score": round(baseline_brier, 5),
         "brier_skill_score": round(float(1.0 - brier / max(baseline_brier, 1e-6)), 4),
@@ -128,6 +155,7 @@ def train_safety_car_model(
         "test_positive_rate": round(base_rate, 4),
         "train_race_laps": int(len(train_df)),
         "test_race_laps": int(len(test_df)),
+        "includes_sc_vsc_red_flag": True,
     }
 
     return SafetyCarModelBundle(
@@ -135,4 +163,6 @@ def train_safety_car_model(
         feature_cols=SAFETY_CAR_FEATURE_COLS,
         metrics=metrics,
         calibration_bins=cal_bins,
+        circuit_priors=priors,
+        global_prior=float(np.mean(y_train)),
     )

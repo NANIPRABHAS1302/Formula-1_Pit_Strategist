@@ -1,128 +1,177 @@
 {
   "dataset": {
-    "total_laps": 24516,
-    "clean_laps": 21306,
+    "data_source": "kaggle_1950_2026_plus_race_events",
+    "total_laps": 212200,
+    "clean_laps": 165629,
     "seasons": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "train_seasons": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
       2023,
       2024,
       2025
     ],
-    "race_weekends": 36,
-    "circuits": 12
+    "test_season": 2026,
+    "race_weekends": 193,
+    "circuits": 33,
+    "sc_laps": 13627,
+    "vsc_laps": 4142,
+    "red_flag_laps": 540
   },
   "lap_time_model": {
-    "split_protocol": "Season holdout (train<2025, test==2025) + 5-fold GroupKFold by race_weekend_id",
-    "train_clean_laps": 14310,
-    "test_clean_laps": 6996,
-    "train_weekends": 24,
-    "test_weekends": 12,
+    "split_protocol": "Season holdout (train<=2025, test==2026) + 5-fold GroupKFold by race_weekend_id",
+    "train_seasons": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "test_season": 2026,
+    "train_clean_laps": 148192,
+    "test_clean_laps": 17437,
+    "train_weekends": 169,
+    "test_weekends": 19,
     "lightgbm": {
-      "mae_sec": 0.2615,
-      "rmse_sec": 0.332,
-      "r2": 0.9428,
-      "cv_groupkfold_mae_sec": 0.3438
+      "mae_sec": 1.2214,
+      "rmse_sec": 1.4959,
+      "r2": 0.4593,
+      "r2_lap_time": 0.9814,
+      "cv_groupkfold_mae_sec": 1.1191
     },
     "xgboost": {
-      "mae_sec": 0.2657,
-      "rmse_sec": 0.3366,
-      "r2": 0.9412,
-      "cv_groupkfold_mae_sec": 0.3446
+      "mae_sec": 1.2,
+      "rmse_sec": 1.4756,
+      "r2": 0.4738,
+      "r2_lap_time": 0.9819,
+      "cv_groupkfold_mae_sec": 1.143
     },
     "ensemble": {
-      "mae_sec": 0.2614,
-      "rmse_sec": 0.3313,
-      "r2": 0.943
+      "mae_sec": 1.201,
+      "rmse_sec": 1.4665,
+      "r2": 0.4804,
+      "r2_lap_time": 0.9822
     }
   },
   "shap_top_features": [
     {
+      "feature": "circuit_base_pace",
+      "mean_abs_shap": 0.71431
+    },
+    {
+      "feature": "fuel_proxy",
+      "mean_abs_shap": 0.55747
+    },
+    {
+      "feature": "quali_pace_delta",
+      "mean_abs_shap": 0.48778
+    },
+    {
+      "feature": "track_temp_delta",
+      "mean_abs_shap": 0.31777
+    },
+    {
       "feature": "constructor_pace_offset",
-      "mean_abs_shap": 0.44888
+      "mean_abs_shap": 0.26572
     },
     {
-      "feature": "compound_id",
-      "mean_abs_shap": 0.27034
+      "feature": "air_temp",
+      "mean_abs_shap": 0.23272
     },
     {
-      "feature": "tyre_age_delta",
-      "mean_abs_shap": 0.23047
+      "feature": "humidity",
+      "mean_abs_shap": 0.18065
     },
     {
-      "feature": "stint_number",
-      "mean_abs_shap": 0.19207
+      "feature": "track_temp",
+      "mean_abs_shap": 0.17995
+    },
+    {
+      "feature": "reg_era_id",
+      "mean_abs_shap": 0.15783
     },
     {
       "feature": "tyre_age",
-      "mean_abs_shap": 0.10458
-    },
-    {
-      "feature": "lap_number",
-      "mean_abs_shap": 0.0767
-    },
-    {
-      "feature": "gap_ahead",
-      "mean_abs_shap": 0.06819
-    },
-    {
-      "feature": "street_circuit",
-      "mean_abs_shap": 0.04513
-    },
-    {
-      "feature": "rolling_3race_upgrade_delta",
-      "mean_abs_shap": 0.03949
-    },
-    {
-      "feature": "rainfall",
-      "mean_abs_shap": 0.03507
+      "mean_abs_shap": 0.13677
     }
   ],
   "safety_car_model": {
     "calibration_method": "sigmoid",
-    "brier_score": 0.05005,
-    "baseline_brier_score": 0.05011,
-    "brier_skill_score": 0.0013,
-    "log_loss": 0.20559,
-    "roc_auc": 0.5977,
-    "test_positive_rate": 0.0529,
-    "train_race_laps": 1362,
-    "test_race_laps": 681
+    "train_seasons": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "test_season": 2026,
+    "brier_score": 0.08278,
+    "baseline_brier_score": 0.10252,
+    "brier_skill_score": 0.1926,
+    "log_loss": 0.29271,
+    "roc_auc": 0.817,
+    "test_positive_rate": 0.1148,
+    "train_race_laps": 10356,
+    "test_race_laps": 1219,
+    "includes_sc_vsc_red_flag": true
   },
   "safety_car_calibration_bins": [
     {
-      "mean_predicted": 0.0208,
-      "fraction_positive": 0.0
+      "mean_predicted": 0.0062,
+      "fraction_positive": 0.0164
     },
     {
-      "mean_predicted": 0.0293,
-      "fraction_positive": 0.0662
+      "mean_predicted": 0.0159,
+      "fraction_positive": 0.0369
     },
     {
-      "mean_predicted": 0.0398,
-      "fraction_positive": 0.0735
+      "mean_predicted": 0.0288,
+      "fraction_positive": 0.0576
     },
     {
-      "mean_predicted": 0.0527,
-      "fraction_positive": 0.0368
+      "mean_predicted": 0.0537,
+      "fraction_positive": 0.123
     },
     {
-      "mean_predicted": 0.0818,
-      "fraction_positive": 0.0882
+      "mean_predicted": 0.2473,
+      "fraction_positive": 0.3402
     }
   ],
-  "updated_at_utc": "2026-12-07T04:40:38.416332+00:00",
+  "updated_at_utc": "2026-12-07T06:10:07.737996+00:00",
   "rl_benchmark": {
     "eval_seeds": 100,
-    "ppo_mean_race_time_sec": 5253.966,
-    "fixed_1stop_mean_race_time_sec": 5254.498,
-    "fixed_2stop_mean_race_time_sec": 5253.541,
-    "dp_optimal_mean_race_time_sec": 5245.032,
-    "ppo_gain_vs_1stop_sec": 0.532,
-    "ppo_gain_vs_2stop_sec": -0.425,
-    "ppo_gap_to_dp_sec": 8.934,
-    "ppo_win_rate_vs_1stop": 0.43,
-    "ppo_win_rate_vs_2stop": 0.44,
-    "ppo_win_rate_vs_best_fixed": 0.24,
+    "ppo_mean_race_time_sec": 5275.766,
+    "fixed_1stop_mean_race_time_sec": 5266.489,
+    "fixed_2stop_mean_race_time_sec": 5269.235,
+    "dp_optimal_mean_race_time_sec": 5258.738,
+    "ppo_gain_vs_1stop_sec": -9.277,
+    "ppo_gain_vs_2stop_sec": -6.531,
+    "ppo_gap_to_dp_sec": 17.028,
+    "ppo_win_rate_vs_1stop": 0.22,
+    "ppo_win_rate_vs_2stop": 0.26,
+    "ppo_win_rate_vs_best_fixed": 0.08,
     "two_compound_compliance_rate": 1.0,
-    "total_timesteps": 120000
-  }
+    "total_timesteps": 120000,
+    "physics_priors_source": "kaggle_1950_2026_plus_race_events"
+  },
+  "data_source": "kaggle_1950_2026_plus_race_events"
 }

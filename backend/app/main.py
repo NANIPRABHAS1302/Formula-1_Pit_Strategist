@@ -15,11 +15,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.routes import constructors, predict, simulate
 from app.schemas import HealthResponse
 from src.data.build_dataset import ROOT_DIR
-from src.data.sample_generator import CIRCUITS, generate_compact_sample
+from src.data.sample_generator import generate_compact_sample
 from src.features.engineering import engineer_features
 from src.models.lap_time_model import LapTimeModelBundle, train_lap_time_models
 from src.models.safety_car_model import SafetyCarModelBundle, train_safety_car_model
 from src.rl.inference import PitStrategistInference
+from src.simulation.physics import get_all_circuit_specs
 
 logger = logging.getLogger(__name__)
 
@@ -78,7 +79,11 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=[
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+        "http://localhost:3001",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -110,7 +115,7 @@ def health() -> HealthResponse:
             "safety_car_calibrated": app.state.safety_car_bundle is not None,
             "maskable_ppo_rl": rl_engine.policy_loaded,
         },
-        circuits_count=len(CIRCUITS),
+        circuits_count=len(get_all_circuit_specs()),
         metrics_available=bool(metrics),
         metrics_summary={
             "lap_time_ensemble_mae_sec": metrics.get("lap_time_model", {}).get("ensemble", {}).get("mae_sec"),
@@ -123,7 +128,7 @@ def health() -> HealthResponse:
 @app.get("/api/metrics", tags=["System"])
 def get_metrics() -> dict[str, Any]:
     metrics = _read_metrics_report()
-    circuits = [asdict(spec) for spec in CIRCUITS.values()]
+    circuits = [asdict(spec) for spec in get_all_circuit_specs()]
     return {
         "metrics": metrics,
         "circuits": circuits,

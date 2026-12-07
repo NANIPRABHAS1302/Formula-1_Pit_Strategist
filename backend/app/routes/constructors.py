@@ -16,11 +16,11 @@ router = APIRouter(prefix="/api/constructors", tags=["Constructors"])
 
 @router.get("/standings")
 def constructors_standings(
-    season: int = Query(default=2025, ge=2023, le=2026),
+    season: int = Query(default=2026, ge=2023, le=2026),
     live: bool = Query(default=False),
 ) -> dict[str, Any]:
     standings = get_constructors_standings(season=season, try_live=live)
-    return {"season": season, "standings": standings}
+    return {"season": season, "team_count": len(standings), "standings": standings}
 
 
 @router.post("/projection")
@@ -35,6 +35,6 @@ def constructors_projection(payload: ConstructorsProjectionRequest) -> dict[str,
 
 @router.get("/development")
 def constructors_development(
-    reg_era: Literal["2022-2025", "2026"] = Query(default="2022-2025"),
+    reg_era: Literal["2022-2025", "2026"] = Query(default="2026"),
 ) -> dict[str, Any]:
     return get_development_trajectory(reg_era=reg_era)

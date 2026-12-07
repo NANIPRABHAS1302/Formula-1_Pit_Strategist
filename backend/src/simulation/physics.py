@@ -1,11 +1,27 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+import json
+from dataclasses import dataclass, replace
+from functools import lru_cache
+from pathlib import Path
+from typing import Any
 
 from src.data.sample_generator import CIRCUITS, COMPOUND_PHYSICS, CircuitSpec
 
+ROOT_DIR = Path(__file__).resolve().parents[3]
+REAL_TELEMETRY_PATH = ROOT_DIR / "data" / "sample" / "real_circuit_telemetry.json"
+
 DRY_COMPOUNDS: tuple[str, ...] = ("SOFT", "MEDIUM", "HARD")
 ALL_COMPOUNDS: tuple[str, ...] = ("SOFT", "MEDIUM", "HARD", "INTERMEDIATE", "WET")
+
+CIRCUIT_ALIASES: dict[str, str] = {
+    "albert_park": "melbourne",
+    "americas": "austin",
+    "catalunya": "barcelona",
+    "marina_bay": "singapore",
+    "vegas": "las_vegas",
+    "yas_marina": "abu_dhabi",
+}
 
 
 @dataclass(frozen=True)
@@ -18,6 +34,13 @@ class RegEraParams:
 
 
 REG_ERA_MAP: dict[str, RegEraParams] = {
+    "2018-2021": RegEraParams(
+        name="2018-2021",
+        fuel_burn_sec_per_lap=0.034,
+        dirty_air_mult=1.22,
+        pace_offset_sec=-0.65,
+        mgu_k_harvest_deg_mult=1.02,
+    ),
     "2022-2025": RegEraParams(
         name="2022-2025",
         fuel_burn_sec_per_lap=0.032,
@@ -35,11 +58,38 @@ REG_ERA_MAP: dict[str, RegEraParams] = {
 }
 
 
+@lru_cache(maxsize=1)
+def load_real_telemetry_priors() -> dict[str, Any]:
+    """Load real Kaggle-derived circuit pit-lane loss times and SC rates if available."""
+    if REAL_TELEMETRY_PATH.exists():
+        try:
+            return json.loads(REAL_TELEMETRY_PATH.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            return {}
+    return {}
+
+
 def get_circuit_spec(circuit: str) -> CircuitSpec:
-    key = circuit.lower().strip()
-    if key in CIRCUITS:
-        return CIRCUITS[key]
-    return CIRCUITS["bahrain"]
+    raw_key = circuit.lower().strip()
+    key = CIRCUIT_ALIASES.get(raw_key, raw_key)
+    spec = CIRCUITS.get(key, CIRCUITS["bahrain"])
+
+    priors = load_real_telemetry_priors()
+    pit_map = priors.get("circuit_pit_loss_sec", {})
+    sc_map = priors.get("circuit_sc_rate", {})
+
+    real_pit = pit_map.get(raw_key) or pit_map.get(key)
+    real_sc = sc_map.get(raw_key) or sc_map.get(key)
+    updates: dict[str, Any] = {}
+    if real_pit is not None and 14.0 <= float(real_pit) <= 38.0:
+        updates["pit_loss_sec"] = round(float(real_pit), 2)
+    if real_sc is not None and 0.05 <= float(real_sc) <= 0.98:
+        updates["sc_base_rate"] = round(float(real_sc), 3)
+    return replace(spec, **updates) if updates else spec
+
+
+def get_all_circuit_specs() -> list[CircuitSpec]:
+    return [get_circuit_spec(k) for k in CIRCUITS]
 
 
 def get_reg_era(reg_era: str) -> RegEraParams:
@@ -90,7 +140,6 @@ def compute_weather_crossover_penalty(compound: str, rainfall: float) -> float:
         if comp == "WET":
             return 2.8
         return 7.5 + 8.0 * rain
-    # Heavy rain
     if comp == "WET":
         return 0.0
     if comp == "INTERMEDIATE":

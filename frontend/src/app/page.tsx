@@ -175,7 +175,7 @@ export default function PitWallOverviewPage() {
           value={lapMae !== undefined ? `${lapMae.toFixed(3)}s` : "—"}
           subtext={
             lapR2 !== undefined
-              ? `2025 Holdout R² = ${lapR2.toFixed(4)} (Zero-Leakage)`
+              ? `${m?.lap_time_model?.test_season ?? 2026} Holdout R² = ${lapR2.toFixed(4)} (Zero-Leakage)`
               : "LightGBM + XGBoost clean laps"
           }
           accent="red"

@@ -14,6 +14,7 @@ from src.data.build_dataset import ROOT_DIR
 from src.data.sample_generator import CIRCUITS
 from src.models.train_all import update_metrics_report
 from src.simulation.baselines import run_dp_optimal_strategy, run_fixed_1_stop, run_fixed_2_stop
+from src.simulation.physics import get_circuit_spec, load_real_telemetry_priors
 from src.simulation.race_env import F1RaceEnv
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(levelname)s | %(message)s")
@@ -48,7 +49,7 @@ def evaluate_policy_over_seeds(
 
     for seed in range(1, n_seeds + 1):
         ckey = str(circuit_keys[(seed - 1) % len(circuit_keys)])
-        spec = CIRCUITS[ckey]
+        spec = get_circuit_spec(ckey)
         start_c = str(rng.choice(["SOFT", "MEDIUM"], p=[0.30, 0.70]))
         sc_lap = int(rng.integers(10, max(12, spec.total_laps - 10))) if rng.random() < spec.sc_base_rate else None
         rain_mode = "mixed" if rng.random() < 0.12 else "dry"
@@ -149,6 +150,8 @@ def train_ppo_agent(total_timesteps: int | None = None, eval_seeds: int | None =
     logger.info("Benchmarking MaskablePPO vs Fixed 1-Stop, Fixed 2-Stop, and DP Optimal over %d seeds...", n_seeds)
     bench = evaluate_policy_over_seeds(model, n_seeds=n_seeds)
     bench["total_timesteps"] = steps
+    priors = load_real_telemetry_priors()
+    bench["physics_priors_source"] = str(priors.get("data_source", "default_circuit_specs"))
     logger.info(
         "RL Benchmark (%d seeds): PPO gain vs 1-Stop=%.2fs, vs 2-Stop=%.2fs, gap to DP=%.2fs, compliance=%.1f%%",
         n_seeds,

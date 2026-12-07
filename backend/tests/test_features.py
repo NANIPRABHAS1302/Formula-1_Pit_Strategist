@@ -43,7 +43,7 @@ def test_feature_columns_fuel_proxy_and_street_tags() -> None:
         expected_flag = 1 if circuit in STREET_CIRCUITS else 0
         assert (feat.loc[feat["circuit"] == circuit, "street_circuit"] == expected_flag).all()
 
-    assert set(feat["reg_era"].unique()).issubset({"2022-2025", "2026"})
+    assert set(feat["reg_era"].unique()).issubset({"2018-2021", "2022-2025", "2026"})
 
 
 def test_no_race_weekend_leakage_in_splits() -> None:
@@ -60,3 +60,23 @@ def test_no_race_weekend_leakage_in_splits() -> None:
         tr_groups = set(train_df.iloc[tr_idx]["race_weekend_id"])
         va_groups = set(train_df.iloc[va_idx]["race_weekend_id"])
         assert tr_groups.isdisjoint(va_groups)
+
+
+def test_kaggle_real_data_2026_holdout_when_present() -> None:
+    import pytest
+    from src.data.kaggle_loader import has_kaggle_datasets, load_real_f1_dataset
+
+    if not has_kaggle_datasets():
+        pytest.skip("Local Kaggle raw CSVs not downloaded in this environment")
+
+    raw_df, meta = load_real_f1_dataset(min_year=2024, max_year=2026)
+    assert meta["total_laps"] > 50000
+    assert {"driverRef", "constructorRef", "circuit", "red_flag", "reg_era"}.issubset(raw_df.columns)
+    assert set(raw_df["reg_era"].unique()).issubset({"2018-2021", "2022-2025", "2026"})
+    assert "2026" in set(raw_df["reg_era"].unique())
+
+    feat = engineer_features(raw_df)
+    train_df, test_df = get_season_holdout_split(feat, test_season=2026)
+    assert (train_df["season"] <= 2025).all()
+    assert (test_df["season"] == 2026).all()
+    assert set(train_df["race_weekend_id"]).isdisjoint(set(test_df["race_weekend_id"]))

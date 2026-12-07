@@ -25,7 +25,7 @@ import type {
 import { KpiCard } from "@/components/KpiCard";
 
 export default function ConstructorsPage() {
-  const [regEra, setRegEra] = useState<RegEra>("2022-2025");
+  const [regEra, setRegEra] = useState<RegEra>("2026");
   const [remainingRaces, setRemainingRaces] = useState(10);
   const [upgradeIntensity, setUpgradeIntensity] = useState(1.0);
 
@@ -183,14 +183,14 @@ export default function ConstructorsPage() {
         />
         <KpiCard
           label="Works Constructors"
-          value={`${standings.filter((s) => s.works_or_customer === "Works").length} / 10`}
-          subtext={regEra === "2026" ? "Includes Audi & Aston Honda Works" : "Factory PU integration"}
+          value={`${standings.filter((s) => s.works_or_customer === "Works").length} / ${standings.length || 11}`}
+          subtext={regEra === "2026" ? "11-team grid incl. Audi & Cadillac" : "10-team 2025 grid"}
           accent="blue"
           icon={<Factory className="h-4 w-4" />}
         />
         <KpiCard
           label="FIA ATR Aero Spread"
-          value="70% → 115%"
+          value={regEra === "2026" ? "70% → 120%" : "70% → 115%"}
           subtext="Sliding wind-tunnel & CFD cap by WCC rank"
           accent="amber"
           icon={<Wrench className="h-4 w-4" />}

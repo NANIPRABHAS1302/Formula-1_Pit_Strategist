@@ -9,7 +9,7 @@ data:
   user_agent: "Formula1PitStrategist/1.0 (https://github.com/NANIPRABHAS1302/Formula-1_Pit_Strategist)"
   rate_limit_per_sec: 2.5
   rate_limit_per_min: 28
-  seasons: [2023, 2024, 2025]
+  seasons: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
   raw_dir: "data/raw"
   processed_dir: "data/processed"
   sample_dir: "data/sample"
@@ -27,7 +27,7 @@ features:
 models:
   artifacts_dir: "backend/models"
   reports_path: "reports/metrics.json"
-  lap_time_test_season: 2025
+  lap_time_test_season: 2026
   n_group_splits: 5
   lightgbm:
     n_estimators: 350
@@ -52,7 +52,7 @@ rl:
   learning_rate: 0.0003
   n_steps: 1024
   batch_size: 128
-  gamma: 0.999
+  gamma: 0.998
   gae_lambda: 0.97
   clip_range: 0.2
   ent_coef: 0.008
@@ -65,3 +65,4 @@ api:
   cors_origins:
     - "http://localhost:3000"
     - "http://127.0.0.1:3000"
+    - "http://localhost:3001"

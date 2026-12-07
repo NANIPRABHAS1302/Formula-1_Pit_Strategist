@@ -71,9 +71,13 @@ def test_dp_optimal_beats_or_matches_fixed_baselines_and_what_if_sc() -> None:
 
 
 def test_constructors_monte_carlo_probabilities_sum_to_one() -> None:
-    standings = get_constructors_standings(season=2025, try_live=False)
-    assert len(standings) == 10
-    proj = simulate_championship_monte_carlo(n_sims=150, remaining_races=6, reg_era="2022-2025", seed=42)
+    standings_25 = get_constructors_standings(season=2025, try_live=False)
+    assert len(standings_25) == 10
+    standings_26 = get_constructors_standings(season=2026, try_live=False)
+    assert len(standings_26) == 11
+    assert {"audi", "cadillac"}.issubset({s["constructorRef"] for s in standings_26})
+
+    proj = simulate_championship_monte_carlo(n_sims=150, remaining_races=6, reg_era="2026", seed=42)
     total_win_prob = sum(c["championship_win_prob"] for c in proj["constructors"])
     assert 0.98 <= total_win_prob <= 1.02
-    assert len(proj["drivers"]) == 20
+    assert len(proj["drivers"]) == 22

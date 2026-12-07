@@ -221,6 +221,8 @@ class F1RaceEnv(gym.Env):
 
         # Enforce mandatory FIA 2-compound rule on dry races before the final lap
         two_comp_ok = has_satisfied_two_compound_rule(self.compounds_used, wet_race=self.wet_race)
+        if two_comp_ok and not weather_mismatch and (total - self.current_lap) <= 7 and not is_sc_now:
+            mask[1:] = False
         if not two_comp_ok and not is_wet_now and self.current_lap >= total - 2:
             mask[ACTION_STAY_OUT] = False
             for act, comp in ACTION_TO_COMPOUND.items():

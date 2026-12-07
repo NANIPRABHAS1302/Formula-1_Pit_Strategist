@@ -48,6 +48,8 @@ export interface MetricsReport {
   };
   lap_time_model?: {
     split_protocol: string;
+    train_seasons?: number[];
+    test_season?: number;
     train_clean_laps: number;
     test_clean_laps: number;
     train_weekends: number;

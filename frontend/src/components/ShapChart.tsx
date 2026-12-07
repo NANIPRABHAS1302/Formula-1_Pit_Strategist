@@ -30,6 +30,8 @@ const FEATURE_LABELS: Record<string, string> = {
   air_temp: "Air Temperature",
   humidity: "Humidity",
   rolling_3race_upgrade_delta: "3-Race Upgrade Delta",
+  quali_pace_delta: "Qualifying Pace Delta",
+  reg_era_id: "Regulation Era (2018–2026)",
   circuit_base_pace: "Circuit Base Pace",
   is_2026_era: "2026 Reg Era Flag",
 };
@@ -51,7 +53,7 @@ export function ShapChart({
       <div className="mb-4">
         <h3 className="text-sm font-bold uppercase tracking-wider text-white">{title}</h3>
         <p className="mt-0.5 text-xs text-gray-400">
-          Mean absolute SHAP impact (seconds/lap) computed via TreeExplainer on held-out 2025 laps
+          Mean absolute SHAP impact (seconds/lap) computed via TreeExplainer on held-out 2026 laps
         </p>
       </div>
       <div className="h-72 w-full">

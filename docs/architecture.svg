@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Formula-1 Pit Strategist System Architecture">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B0D12"/>
+      <stop offset="60%" stop-color="#10141E"/>
+      <stop offset="100%" stop-color="#0B0D12"/>
+    </linearGradient>
+    <linearGradient id="redGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E10600"/>
+      <stop offset="100%" stop-color="#FF3B30"/>
+    </linearGradient>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#1C2233" stroke-width="0.7"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E10600"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="420" rx="14" fill="url(#bgGrad)"/>
+  <rect width="1200" height="420" rx="14" fill="url(#grid)" opacity="0.65"/>
+  <rect x="0" y="0" width="1200" height="4" rx="2" fill="url(#redGlow)"/>
+
+  <!-- Header -->
+  <rect x="28" y="24" width="38" height="38" rx="8" fill="#E10600"/>
+  <text x="47" y="49" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="900" text-anchor="middle">F1</text>
+  <text x="80" y="40" fill="#F8FAFC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="800" letter-spacing="1.2">FORMULA-1 PIT STRATEGIST</text>
+  <text x="80" y="58" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">ML Telemetry · Calibrated Safety Car · MaskablePPO RL · QSS Aero/Thermal · Soft Computing · CV Quality Gate</text>
+
+  <!-- Stat Pills (Top Right) -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">
+    <rect x="752" y="26" width="132" height="34" rx="7" fill="#141926" stroke="#262F45"/>
+    <text x="818" y="40" fill="#94A3B8" text-anchor="middle" font-size="9">REAL DATA (2018-26)</text>
+    <text x="818" y="53" fill="#F8FAFC" text-anchor="middle" font-weight="700">212,200 Laps</text>
+
+    <rect x="896" y="26" width="132" height="34" rx="7" fill="#141926" stroke="#262F45"/>
+    <text x="962" y="40" fill="#94A3B8" text-anchor="middle" font-size="9">2026 SC ROC-AUC</text>
+    <text x="962" y="53" fill="#22C55E" text-anchor="middle" font-weight="700">0.8170</text>
+
+    <rect x="1040" y="26" width="132" height="34" rx="7" fill="#141926" stroke="#E10600" stroke-opacity="0.7"/>
+    <text x="1106" y="40" fill="#94A3B8" text-anchor="middle" font-size="9">VERIFIED SUITE</text>
+    <text x="1106" y="53" fill="#FF5555" text-anchor="middle" font-weight="700">23/23 Pytest</text>
+  </g>
+
+  <!-- Column 1: Data Ingestion -->
+  <text x="28" y="96" fill="#E10600" font-family="ui-monospace, monospace" font-size="10" font-weight="700" letter-spacing="1.4">01 · DATA INGESTION</text>
+  <rect x="28" y="106" width="205" height="72" rx="9" fill="#131824" stroke="#283148"/>
+  <text x="42" y="127" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">Kaggle 1950-2026 + Events</text>
+  <text x="42" y="144" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10">12 Jolpica CSVs · SC/VSC/RF</text>
+  <text x="42" y="160" fill="#64748B" font-family="ui-monospace, monospace" font-size="9.5">kaggle_loader.py · 193 races</text>
+
+  <rect x="28" y="192" width="205" height="62" rx="9" fill="#131824" stroke="#283148"/>
+  <text x="42" y="213" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">OpenF1 + Jolpica Live API</text>
+  <text x="42" y="230" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10">Zero-auth · Rate-limited</text>
+  <text x="42" y="244" fill="#64748B" font-family="ui-monospace, monospace" font-size="9.5">+ Offline physics generator</text>
+
+  <rect x="28" y="268" width="205" height="72" rx="9" fill="#161C2C" stroke="#E10600" stroke-opacity="0.55"/>
+  <text x="42" y="289" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">Feature &amp; Zero-Leak Split</text>
+  <text x="42" y="306" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="10">engineering.py · 165,629 clean</text>
+  <text x="42" y="322" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="9.5">Train &lt;=2025 | Holdout ==2026</text>
+
+  <!-- Vertical connector in Col 1 -->
+  <line x1="130" y1="178" x2="130" y2="190" stroke="#64748B" stroke-width="1.5"/>
+  <line x1="130" y1="254" x2="130" y2="266" stroke="#E10600" stroke-width="1.5" marker-end="url(#arrowRed)"/>
+
+  <!-- Column 2: 4 Parallel Intelligence Engines -->
+  <text x="276" y="96" fill="#E10600" font-family="ui-monospace, monospace" font-size="10" font-weight="700" letter-spacing="1.4">02 · FOUR PARALLEL INTELLIGENCE ENGINES</text>
+
+  <!-- Engine A -->
+  <rect x="276" y="106" width="372" height="62" rx="9" fill="#131824" stroke="#38BDF8" stroke-opacity="0.55"/>
+  <text x="290" y="126" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">PREDICTIVE ML &amp; CALIBRATION</text>
+  <text x="290" y="143" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="12" font-weight="600">LightGBM + XGBoost Ensemble (SHAP) · Platt SC/VSC/RF</text>
+  <text x="290" y="158" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="9.5">2026 MAE 1.201s (R²_lap 0.9822) · SC Brier 0.08278 (AUC 0.8170)</text>
+
+  <!-- Engine B -->
+  <rect x="276" y="178" width="372" height="62" rx="9" fill="#131824" stroke="#22C55E" stroke-opacity="0.55"/>
+  <text x="290" y="198" fill="#4ADE80" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">RL STRATEGY &amp; MONTE CARLO SIM</text>
+  <text x="290" y="215" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="12" font-weight="600">F1RaceEnv (FIA Masks) · MaskablePPO · DP · 11-Team WCC MC</text>
+  <text x="290" y="230" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="9.5">100% 2-compound legal · What-If SC Lap X · Audi &amp; Cadillac 2026</text>
+
+  <!-- Engine C -->
+  <rect x="276" y="250" width="372" height="62" rx="9" fill="#131824" stroke="#F59E0B" stroke-opacity="0.55"/>
+  <text x="290" y="270" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">QSS AERO/THERMAL &amp; SOFT COMPUTING</text>
+  <text x="290" y="287" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="12" font-weight="600">QSS Lap Sim + PU Thermal ODE · GA/PSO/ABC/DE/CMA-ES vs DP</text>
+  <text x="290" y="302" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="9.5">30-seed CRN + Deb rules · PSO Winner (+5.97s DP gap, Holm p&lt;1e-5)</text>
+
+  <!-- Engine D -->
+  <rect x="276" y="322" width="372" height="62" rx="9" fill="#131824" stroke="#A855F7" stroke-opacity="0.55"/>
+  <text x="290" y="342" fill="#C084FC" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">COMPUTER VISION &amp; SENSOR FUSION</text>
+  <text x="290" y="359" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Quality Gate (Abstention) · Wing · MC Curvature · Optical Flow</text>
+  <text x="290" y="374" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="9.5">Risk -17.5% via abstain · +16.3% Fusion gain @ 40% tel. dropout</text>
+
+  <!-- Connectors Col 1 -> Col 2 -->
+  <path d="M 233 304 C 254 304, 254 137, 274 137" fill="none" stroke="#64748B" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <path d="M 233 304 C 254 304, 254 209, 274 209" fill="none" stroke="#64748B" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <path d="M 233 304 C 254 304, 254 281, 274 281" fill="none" stroke="#E10600" stroke-width="1.5" marker-end="url(#arrowRed)"/>
+  <path d="M 233 304 C 254 304, 254 353, 274 353" fill="none" stroke="#64748B" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- Column 3: FastAPI -->
+  <text x="692" y="96" fill="#E10600" font-family="ui-monospace, monospace" font-size="10" font-weight="700" letter-spacing="1.4">03 · REST API LAYER</text>
+  <rect x="692" y="106" width="218" height="278" rx="10" fill="#131824" stroke="#E10600" stroke-opacity="0.65"/>
+  <text x="708" y="130" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13.5" font-weight="800">FastAPI + Pydantic v2</text>
+  <text x="708" y="147" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="9.5">Lifespan loader · Explicit CORS</text>
+  <line x1="708" y1="158" x2="894" y2="158" stroke="#262F45"/>
+
+  <g font-family="ui-monospace, monospace" font-size="10" fill="#CBD5E1">
+    <text x="708" y="180">/health · /api/metrics</text>
+    <text x="708" y="204" fill="#38BDF8">/api/predict/{lap,deg,sc}</text>
+    <text x="708" y="228" fill="#4ADE80">/api/simulate/{strat,wi,next}</text>
+    <text x="708" y="252" fill="#4ADE80">/api/constructors/*</text>
+    <text x="708" y="276" fill="#FBBF24">/api/aero/lapsim</text>
+    <text x="708" y="300" fill="#FBBF24">/api/optimization/{run,bench}</text>
+    <text x="708" y="324" fill="#C084FC">/api/vision/{analyze,eval}</text>
+  </g>
+  <rect x="708" y="344" width="186" height="26" rx="6" fill="#0B0D12" stroke="#262F45"/>
+  <text x="801" y="361" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="9.5" text-anchor="middle">reports/*.json · models/*</text>
+
+  <!-- Connectors Col 2 -> Col 3 -->
+  <line x1="648" y1="137" x2="690" y2="196" stroke="#64748B" stroke-width="1.3" marker-end="url(#arrow)"/>
+  <line x1="648" y1="209" x2="690" y2="232" stroke="#64748B" stroke-width="1.3" marker-end="url(#arrow)"/>
+  <line x1="648" y1="281" x2="690" y2="281" stroke="#E10600" stroke-width="1.5" marker-end="url(#arrowRed)"/>
+  <line x1="648" y1="353" x2="690" y2="320" stroke="#64748B" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <!-- Column 4: Next.js 15 Frontend -->
+  <text x="954" y="96" fill="#E10600" font-family="ui-monospace, monospace" font-size="10" font-weight="700" letter-spacing="1.4">04 · NEXT.JS 15 PIT WALL</text>
+  <rect x="954" y="106" width="218" height="278" rx="10" fill="#131824" stroke="#283148"/>
+  <text x="970" y="130" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13.5" font-weight="800">8 App Router Pages</text>
+  <text x="970" y="147" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="9.5">TypeScript · Tailwind · Recharts</text>
+  <line x1="970" y1="158" x2="1156" y2="158" stroke="#262F45"/>
+
+  <g font-family="ui-monospace, monospace" font-size="10.5" fill="#E2E8F0">
+    <text x="970" y="182">/          Pit Wall Overview</text>
+    <text x="970" y="206">/strategy  RL vs DP + SC</text>
+    <text x="970" y="230">/telemetry Deg &amp; SHAP</text>
+    <text x="970" y="254">/aero      QSS + Thermal</text>
+    <text x="970" y="278">/optimization 30-Seed ECDF</text>
+    <text x="970" y="302">/vision    Gate + Ablation</text>
+    <text x="970" y="326">/planner   100-Seed MC</text>
+    <text x="970" y="350">/constructors 11-Team WCC</text>
+  </g>
+  <text x="970" y="374" fill="#64748B" font-family="ui-monospace, monospace" font-size="9">Zero Streamlit · Docker Compose</text>
+
+  <!-- Connector Col 3 -> Col 4 -->
+  <line x1="910" y1="245" x2="952" y2="245" stroke="#E10600" stroke-width="2" marker-end="url(#arrowRed)"/>
+
+  <!-- Footer -->
+  <text x="28" y="405" fill="#64748B" font-family="ui-monospace, monospace" font-size="9.5">Zero-Leakage Season Holdout (Train &lt;= 2025, Test == 2026) · Honest CV &amp; Surrogate Framing · Jolpica-F1 CC BY-NC-SA 4.0</text>
+</svg>

@@ -17,11 +17,14 @@ Formula-1_Pit_Strategist/
 │   │   ├── features/         # Leakage-free feature engineering (2018-2021 / 2022-2025 / 2026 reg eras) & weekend/season splits
 │   │   ├── models/           # LightGBM + XGBoost lap-time regressors, TreeExplainer SHAP, Platt-calibrated SC/VSC/RF classifier
 │   │   ├── simulation/       # Real-prior F1 physics, Gymnasium F1RaceEnv (with action_masks), DP/fixed baselines, 11-team 2026 Constructors MC
-│   │   └── rl/               # MaskablePPO (sb3-contrib) trainer, 100-seed benchmark, fast API inference
-│   └── tests/                # Pytest coverage for features, Kaggle loader, models, simulation, CORS, 2026 grid, and API routes
+│   │   ├── rl/               # MaskablePPO (sb3-contrib) trainer, 100-seed benchmark, fast API inference
+│   │   ├── aero/             # Era-keyed QSS aero polar, forward/backward lap simulator & lumped PU thermal ODE
+│   │   ├── optimization/     # Deb-constrained GA, PSO, ABC, DE, CMA-ES, Random + exact DP reference & Wilcoxon/Holm stats
+│   │   └── cv/               # Frame quality gate, abstention risk-coverage, wing state, MC curvature, optical flow & 3-way fusion ablation
+│   └── tests/                # 23 pytest tests across features, Kaggle loader, models, simulation, aero, optimization, CV, and API routes
 ├── frontend/
 │   └── src/
-│       ├── app/              # Pit Wall (/), Strategy Lab (/strategy), Telemetry (/telemetry), Planner (/planner), Constructors (/constructors)
+│       ├── app/              # 8 pages: /, /strategy, /telemetry, /aero, /optimization, /vision, /planner, /constructors
 │       ├── components/       # Navbar, TyreBadge, KpiCard, StintTimeline, DegradationChart, ShapChart
 │       └── lib/              # Typed FastAPI fetch client & shared TypeScript interfaces
 ├── config/config.yaml        # Centralized data, feature, ML, RL, and API configuration
@@ -86,6 +89,43 @@ Parameterized with real Kaggle 2018–2026 circuit pit-lane losses (`pit_stops.c
 | **Fixed 2-Stop** | `5269.235s` | `+10.497s` | `100.0%` |
 | **MaskablePPO (RL)** | `5275.766s` | `+17.028s` | **`100.0%`** |
 
+### 4. QSS Aero/Thermal Surrogate (`backend/src/aero/`)
+- **Lumped Aero Polar:** $C_L = C_{L0} + a_f\theta_f + a_r\theta_r$ and $C_D = C_{D0} + k C_L^2 + c_c \eta_c^2 - \delta_{\text{DRS}}(\alpha,\text{zone},\text{era})$, parameterized separately for `2018–2025` (DRS + MGU-H) and `2026` (Active Aero straight/corner mode, no MGU-H).
+- **Quasi-Steady-State Lap Solver:** Computes grip-limited corner speeds $v_{\text{corner}}(s)$, forward traction/power acceleration pass, backward braking pass, and aero delta $\Delta t_{\text{aero}}(\mathbf{x})$.
+- **Lumped PU Thermal ODE:** Integrates $C_{th}\dot{T} = Q_{\text{gen}} - h_0(1+\gamma \eta_c)\rho v A_{\text{rad}}(T - T_{\text{amb}})$ to cyclic equilibrium to enforce $g_1: \max_t T(t) \le T_{\lim}$.
+
+### 5. Soft Computing Optimization Benchmark (`reports/optimization_benchmark.json`)
+- **Protocol:** Joint 9-D aero-thermal + pit-strategy vector optimizing $F(\mathbf{x}) = \mathbb{E}_\omega[T_{\text{race}}] + 0.15\cdot\text{CVaR}_{0.9}[T_{\text{race}}]$ on Bahrain (`2026`), `180` evaluations, `30` seeds, identical **Common Random Numbers (CRN)** Safety Car scenarios (`12` scenarios), **Deb's parameter-free feasibility rules**, exact **DP ground-truth reference** (`5478.5690s`, 1-stop `HARD -> MEDIUM` L33), and **Wilcoxon signed-rank + Holm-Bonferroni** correction:
+
+| Algorithm | Feasible % | Median $F(\mathbf{x})$ (s) | IQR (s) | Median DP Gap (s) | Median DP Gap (%) | Holm $p_{\text{adj}}$ vs Winner |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **PSO (Winner)** | `100%` | **`5484.5356`** | `3.3233` | **`+5.9666`** | `0.1089%` | `REF` |
+| **DE** | `100%` | `5492.6154` | `14.3061` | `+14.0463` | `0.2564%` | `7.0e-6 *` |
+| **CMA-ES** | `100%` | `5494.4815` | `9.6474` | `+15.9125` | `0.2904%` | `< 1e-6 *` |
+| **GA** | `100%` | `5525.1587` | `28.3807` | `+46.5897` | `0.8504%` | `< 1e-6 *` |
+| **ABC** | `100%` | `5536.6587` | `21.2556` | `+58.0897` | `1.0603%` | `< 1e-6 *` |
+| **Random** | `100%` | `5536.8695` | `15.1612` | `+58.3005` | `1.0642%` | `< 1e-6 *` |
+
+*(Best single PSO seed reached `5479.1439s`, within `+0.5749s` of the exact DP optimum.)*
+
+### 6. Computer Vision Quality-Gate & 3-Way Sensor-Fusion Ablation (`reports/vision_eval.json`)
+- **Quality Gate (`n = 240` frames, `threshold = 0.52`):** Computes Laplacian blur variance, directional 2D FFT streak score, exposure/glare histograms, and spray/occlusion heuristics. Abstaining on `23.75%` of degraded frames improves selective accuracy from `82.5%` -> **`100.0%`** (**`-17.5%` risk reduction**).
+- **3-Way Sensor-Fusion Ablation (Image-Only vs. Telemetry-Only vs. Quality-Gated Late Fusion):**
+
+| Telemetry Dropout | Image-Only Acc | Telemetry-Only Acc | Late Fusion Acc | Gain over Telemetry |
+| :---: | :---: | :---: | :---: | :---: |
+| `0%` | `82.5%` | `99.6%` | **`99.6%`** | `+0.0%` |
+| `20%` | `82.5%` | `85.0%` | **`93.8%`** | **`+8.8%`** |
+| `40%` | `82.5%` | `74.6%` | **`90.8%`** | **`+16.3%`** |
+
+---
+
+## Honest Engineering Limitations
+- **Lumped Aero & Thermal Surrogates:** The QSS polar and 1-node PU thermal ODE use assumed lumped thermal capacitance/radiator coefficients calibrated to circuit speed traps and corner minima — they are not 3D CFD or multi-node powertrain FEA.
+- **Uncalibrated Scale Ambiguity:** Onboard CV line curvature outputs strictly normalized image curvature $\kappa_{\text{norm}}$ with Monte Carlo FOV/camera-height uncertainty bands (`scale_unknown: true`), never metric meters.
+- **RGB Unobservables:** Visible-spectrum RGB onboard cameras **cannot** measure internal ICE, MGU-K, Energy Store (battery), inverter, brake-core, or tyre carcass temperatures.
+- **Sim-to-Real Gap:** The CV quality gate and fusion ablation are benchmarked on calibrated synthetic onboard T-cam frames; real live broadcast feeds introduce chassis vibration, halo occlusion, compression artifacts, and lens distortion.
+
 ---
 
 ## Data Pipeline, Caveats & Attribution
@@ -124,6 +164,11 @@ Explicit CORS enabled for `http://localhost:3000`, `http://127.0.0.1:3000`, and 
 | `GET` | `/api/constructors/standings` | Enriched 2025 (10-team) or 2026 (11-team incl. Audi & Cadillac) standings, PU, DNF rate, FIA ATR % |
 | `POST` | `/api/constructors/projection` | Monte Carlo Constructors' & Drivers' Championship win odds and P10–P90 points |
 | `GET` | `/api/constructors/development` | In-season rolling 3-race upgrade pace delta trajectories (2025 vs 2026) |
+| `POST` | `/api/aero/lapsim` | Era-keyed QSS speed trace, aero polar, $\Delta t_{\text{aero}}$, and lumped PU thermal ODE trace |
+| `POST` | `/api/optimization/run` | Live Deb-constrained GA/PSO/ABC/DE/CMA-ES run with CRN scenarios & exact DP reference |
+| `GET` | `/api/optimization/benchmark` | Saved 30-seed Soft Computing benchmark, ECDF, Pareto front & Wilcoxon/Holm statistics |
+| `POST` | `/api/vision/analyze` | Frame quality gate, abstention decision, wing state, uncalibrated $\kappa$ ± CI, optical-flow phase & unobservables |
+| `GET` | `/api/vision/eval` | Saved CV Risk-Coverage curve, 3-way fusion ablation table & failure-mode breakdown |
 
 ---
 

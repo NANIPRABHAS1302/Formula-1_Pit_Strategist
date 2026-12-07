@@ -1,0 +1,123 @@
+{
+  "n_samples": 240,
+  "quality_threshold": 0.52,
+  "coverage_at_threshold": 0.7625,
+  "abstention_rate": 0.2375,
+  "overall_image_accuracy": 0.825,
+  "selective_accuracy_accepted": 1.0,
+  "risk_reduction_via_abstention": 0.175,
+  "risk_coverage_curve": [
+    {
+      "coverage": 0.2,
+      "selective_risk": 0.0,
+      "selective_accuracy": 1.0,
+      "quality_threshold": 1.0
+    },
+    {
+      "coverage": 0.3,
+      "selective_risk": 0.0,
+      "selective_accuracy": 1.0,
+      "quality_threshold": 1.0
+    },
+    {
+      "coverage": 0.4,
+      "selective_risk": 0.0,
+      "selective_accuracy": 1.0,
+      "quality_threshold": 1.0
+    },
+    {
+      "coverage": 0.5,
+      "selective_risk": 0.0,
+      "selective_accuracy": 1.0,
+      "quality_threshold": 1.0
+    },
+    {
+      "coverage": 0.6,
+      "selective_risk": 0.0,
+      "selective_accuracy": 1.0,
+      "quality_threshold": 1.0
+    },
+    {
+      "coverage": 0.7,
+      "selective_risk": 0.0,
+      "selective_accuracy": 1.0,
+      "quality_threshold": 1.0
+    },
+    {
+      "coverage": 0.8,
+      "selective_risk": 0.0417,
+      "selective_accuracy": 0.9583,
+      "quality_threshold": 0.38
+    },
+    {
+      "coverage": 0.9,
+      "selective_risk": 0.1111,
+      "selective_accuracy": 0.8889,
+      "quality_threshold": 0.274
+    },
+    {
+      "coverage": 1.0,
+      "selective_risk": 0.175,
+      "selective_accuracy": 0.825,
+      "quality_threshold": 0.265
+    }
+  ],
+  "ablation_table": [
+    {
+      "telemetry_dropout_pct": 0,
+      "image_only_accuracy": 0.825,
+      "telemetry_only_accuracy": 0.9958,
+      "late_fusion_accuracy": 0.9958,
+      "fusion_gain_over_telemetry": 0.0
+    },
+    {
+      "telemetry_dropout_pct": 20,
+      "image_only_accuracy": 0.825,
+      "telemetry_only_accuracy": 0.85,
+      "late_fusion_accuracy": 0.9375,
+      "fusion_gain_over_telemetry": 0.0875
+    },
+    {
+      "telemetry_dropout_pct": 40,
+      "image_only_accuracy": 0.825,
+      "telemetry_only_accuracy": 0.7458,
+      "late_fusion_accuracy": 0.9083,
+      "fusion_gain_over_telemetry": 0.1625
+    }
+  ],
+  "failure_mode_counts": {
+    "MOTION_BLUR": 57,
+    "DIRECTIONAL_STREAK": 35,
+    "LOW_CONTRAST_WASH": 57,
+    "OVEREXPOSED_GLARE": 21,
+    "SPRAY_OR_OCCLUSION": 21
+  },
+  "unobservables": [
+    {
+      "quantity": "Internal Engine / ICE Oil & Coolant Temperature",
+      "reason": "Sealed inside carbon bodywork; visible-spectrum RGB onboard cameras cannot sense internal thermal states."
+    },
+    {
+      "quantity": "MGU-K, Energy Store (Battery) & Inverter Core Temperature",
+      "reason": "Requires direct CAN-bus thermistor telemetry; no optical signature in RGB frames."
+    },
+    {
+      "quantity": "Brake Disc Core & Caliper Fluid Temperature",
+      "reason": "Visible glow occurs only near extreme thermal saturation; accurate core temperatures require IR pyrometers/telemetry."
+    },
+    {
+      "quantity": "Metric Track Width / Absolute Curvature Radius (meters)",
+      "reason": "Uncalibrated broadcast/onboard frames lack intrinsic focal-length & camera-extrinsic calibration (scale_unknown=true)."
+    },
+    {
+      "quantity": "Tyre Bulk / Carcass Internal Temperature & Remaining Tread (mm)",
+      "reason": "RGB imagery sees surface marbling/graining only, not subsurface carcass temperature or wear depth."
+    }
+  ],
+  "honest_limitations": [
+    "Synthetic onboard T-cam frames are used for offline calibration and ablation; real broadcast feeds introduce vibration, halo obstruction, and variable lens distortion (sim-to-real gap).",
+    "Curvature outputs are strictly normalized image curvature with Monte Carlo FOV/height uncertainty bands (scale_unknown=true), never calibrated metric meters.",
+    "Visible-spectrum RGB cameras cannot observe internal PU, MGU-K, battery, or brake-core temperatures."
+  ],
+  "updated_at_utc": "2026-12-07T07:12:10.917984+00:00"
+}

@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #090b10;
+  color: #f3f4f6;
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(225, 6, 0, 0.08), transparent 36%),
+    radial-gradient(circle at 88% 10%, rgba(59, 130, 246, 0.05), transparent 32%),
+    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+  min-height: 100vh;
+}
+
+.pit-card {
+  @apply rounded-xl border border-pit-border bg-carbon/90 backdrop-blur-md shadow-lg;
+}
+
+.pit-input {
+  @apply rounded-lg border border-pit-border bg-obsidian px-3 py-2 text-sm text-gray-100 focus:border-f1-red focus:outline-none focus:ring-1 focus:ring-f1-red;
+}
+
+.pit-btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-f1-red px-4 py-2 text-sm font-semibold text-white transition hover:bg-f1-red-bright disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

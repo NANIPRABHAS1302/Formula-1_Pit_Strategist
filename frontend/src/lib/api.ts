@@ -1,0 +1,151 @@
+import type {
+  Compound,
+  ConstructorsProjectionResponse,
+  ConstructorStanding,
+  DevelopmentTrajectoryResponse,
+  DryCompound,
+  HealthResponse,
+  LapTimePredictResponse,
+  MetricsApiResponse,
+  NextRacePlannerResponse,
+  RainfallMode,
+  RegEra,
+  SafetyCarPredictResponse,
+  StrategyComparisonResponse,
+  TyreDegResponse,
+  WhatIfResponse,
+} from "./types";
+
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+
+async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(`${API_BASE}${path}`, {
+    ...init,
+    headers: {
+      "Content-Type": "application/json",
+      ...(init?.headers || {}),
+    },
+    cache: "no-store",
+  });
+  if (!res.ok) {
+    const text = await res.text().catch(() => "");
+    throw new Error(`API ${path} failed (${res.status}): ${text || res.statusText}`);
+  }
+  return res.json() as Promise<T>;
+}
+
+export const api = {
+  health: () => apiFetch<HealthResponse>("/health"),
+
+  metrics: () => apiFetch<MetricsApiResponse>("/api/metrics"),
+
+  predictLapTime: (body: {
+    circuit: string;
+    compound: Compound;
+    lap_number: number;
+    total_laps: number;
+    tyre_age: number;
+    gap_ahead: number;
+    track_temp: number;
+    rainfall?: number;
+    constructor_pace_offset?: number;
+    reg_era?: RegEra;
+  }) =>
+    apiFetch<LapTimePredictResponse>("/api/predict/lap-time", {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
+
+  predictTyreDeg: (body: {
+    circuit: string;
+    compounds?: Compound[];
+    max_tyre_age?: number;
+    track_temp: number;
+    rainfall: number;
+    gap_ahead: number;
+    constructor_pace_offset?: number;
+    reg_era?: RegEra;
+  }) =>
+    apiFetch<TyreDegResponse>("/api/predict/tyre-deg", {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
+
+  predictSafetyCar: (body: {
+    circuit: string;
+    lap_number: number;
+    total_laps: number;
+    rainfall: number;
+    track_temp: number;
+    close_pack_ratio?: number;
+    reg_era?: RegEra;
+  }) =>
+    apiFetch<SafetyCarPredictResponse>("/api/predict/safety-car", {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
+
+  simulateStrategy: (body: {
+    circuit: string;
+    start_compound: DryCompound;
+    grid_position: number;
+    track_temp?: number;
+    rainfall_mode: RainfallMode;
+    sc_lap?: number | null;
+    gap_ahead_init: number;
+    constructor_pace_offset?: number;
+    reg_era: RegEra;
+  }) =>
+    apiFetch<StrategyComparisonResponse>("/api/simulate/strategy", {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
+
+  simulateWhatIf: (body: {
+    circuit: string;
+    sc_lap: number;
+    start_compound: DryCompound;
+    grid_position: number;
+    track_temp?: number;
+    rainfall_mode: RainfallMode;
+    gap_ahead_init: number;
+    constructor_pace_offset?: number;
+    reg_era: RegEra;
+  }) =>
+    apiFetch<WhatIfResponse>("/api/simulate/what-if", {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
+
+  simulateNextRace: (body: {
+    circuit: string;
+    grid_position: number;
+    track_temp?: number;
+    reg_era: RegEra;
+    constructor_pace_offset?: number;
+    n_seeds?: number;
+  }) =>
+    apiFetch<NextRacePlannerResponse>("/api/simulate/next-race", {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
+
+  constructorsStandings: (season: number = 2025) =>
+    apiFetch<{ season: number; standings: ConstructorStanding[] }>(
+      `/api/constructors/standings?season=${season}`
+    ),
+
+  constructorsProjection: (body: {
+    n_sims: number;
+    remaining_races: number;
+    reg_era: RegEra;
+    upgrade_intensity: number;
+  }) =>
+    apiFetch<ConstructorsProjectionResponse>("/api/constructors/projection", {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
+
+  constructorsDevelopment: (reg_era: RegEra = "2022-2025") =>
+    apiFetch<DevelopmentTrajectoryResponse>(`/api/constructors/development?reg_era=${reg_era}`),
+};

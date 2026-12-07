@@ -1,0 +1,128 @@
+{
+  "dataset": {
+    "total_laps": 24516,
+    "clean_laps": 21306,
+    "seasons": [
+      2023,
+      2024,
+      2025
+    ],
+    "race_weekends": 36,
+    "circuits": 12
+  },
+  "lap_time_model": {
+    "split_protocol": "Season holdout (train<2025, test==2025) + 5-fold GroupKFold by race_weekend_id",
+    "train_clean_laps": 14310,
+    "test_clean_laps": 6996,
+    "train_weekends": 24,
+    "test_weekends": 12,
+    "lightgbm": {
+      "mae_sec": 0.2615,
+      "rmse_sec": 0.332,
+      "r2": 0.9428,
+      "cv_groupkfold_mae_sec": 0.3438
+    },
+    "xgboost": {
+      "mae_sec": 0.2657,
+      "rmse_sec": 0.3366,
+      "r2": 0.9412,
+      "cv_groupkfold_mae_sec": 0.3446
+    },
+    "ensemble": {
+      "mae_sec": 0.2614,
+      "rmse_sec": 0.3313,
+      "r2": 0.943
+    }
+  },
+  "shap_top_features": [
+    {
+      "feature": "constructor_pace_offset",
+      "mean_abs_shap": 0.44888
+    },
+    {
+      "feature": "compound_id",
+      "mean_abs_shap": 0.27034
+    },
+    {
+      "feature": "tyre_age_delta",
+      "mean_abs_shap": 0.23047
+    },
+    {
+      "feature": "stint_number",
+      "mean_abs_shap": 0.19207
+    },
+    {
+      "feature": "tyre_age",
+      "mean_abs_shap": 0.10458
+    },
+    {
+      "feature": "lap_number",
+      "mean_abs_shap": 0.0767
+    },
+    {
+      "feature": "gap_ahead",
+      "mean_abs_shap": 0.06819
+    },
+    {
+      "feature": "street_circuit",
+      "mean_abs_shap": 0.04513
+    },
+    {
+      "feature": "rolling_3race_upgrade_delta",
+      "mean_abs_shap": 0.03949
+    },
+    {
+      "feature": "rainfall",
+      "mean_abs_shap": 0.03507
+    }
+  ],
+  "safety_car_model": {
+    "calibration_method": "sigmoid",
+    "brier_score": 0.05005,
+    "baseline_brier_score": 0.05011,
+    "brier_skill_score": 0.0013,
+    "log_loss": 0.20559,
+    "roc_auc": 0.5977,
+    "test_positive_rate": 0.0529,
+    "train_race_laps": 1362,
+    "test_race_laps": 681
+  },
+  "safety_car_calibration_bins": [
+    {
+      "mean_predicted": 0.0208,
+      "fraction_positive": 0.0
+    },
+    {
+      "mean_predicted": 0.0293,
+      "fraction_positive": 0.0662
+    },
+    {
+      "mean_predicted": 0.0398,
+      "fraction_positive": 0.0735
+    },
+    {
+      "mean_predicted": 0.0527,
+      "fraction_positive": 0.0368
+    },
+    {
+      "mean_predicted": 0.0818,
+      "fraction_positive": 0.0882
+    }
+  ],
+  "updated_at_utc": "2026-12-07T04:40:38.416332+00:00",
+  "rl_benchmark": {
+    "eval_seeds": 100,
+    "ppo_mean_race_time_sec": 5253.966,
+    "fixed_1stop_mean_race_time_sec": 5254.498,
+    "fixed_2stop_mean_race_time_sec": 5253.541,
+    "dp_optimal_mean_race_time_sec": 5245.032,
+    "ppo_gain_vs_1stop_sec": 0.532,
+    "ppo_gain_vs_2stop_sec": -0.425,
+    "ppo_gap_to_dp_sec": 8.934,
+    "ppo_win_rate_vs_1stop": 0.43,
+    "ppo_win_rate_vs_2stop": 0.44,
+    "ppo_win_rate_vs_best_fixed": 0.24,
+    "two_compound_compliance_rate": 1.0,
+    "total_timesteps": 120000
+  }
+}

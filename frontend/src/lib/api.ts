@@ -4,6 +4,8 @@ import type {
   ConstructorsProjectionResponse,
   ConstructorStanding,
   DevelopmentTrajectoryResponse,
+  DriverDossierResponse,
+  DriverListResponse,
   DryCompound,
   HealthResponse,
   LapTimePredictResponse,
@@ -194,4 +196,30 @@ export const api = {
     }),
 
   visionEval: () => apiFetch<VisionEvalResponse>("/api/vision/eval"),
+
+  drivers: (params?: {
+    decade?: string;
+    nationality?: string;
+    constructor?: string;
+    champions_only?: boolean;
+    search?: string;
+    sort_by?: string;
+    limit?: number;
+    offset?: number;
+  }) => {
+    const qs = new URLSearchParams();
+    if (params?.decade && params.decade !== "All") qs.set("decade", params.decade);
+    if (params?.nationality && params.nationality !== "All") qs.set("nationality", params.nationality);
+    if (params?.constructor && params.constructor !== "All") qs.set("constructor", params.constructor);
+    if (params?.champions_only) qs.set("champions_only", "true");
+    if (params?.search?.trim()) qs.set("search", params.search.trim());
+    if (params?.sort_by) qs.set("sort_by", params.sort_by);
+    if (typeof params?.limit === "number") qs.set("limit", String(params.limit));
+    if (typeof params?.offset === "number") qs.set("offset", String(params.offset));
+    const query = qs.toString();
+    return apiFetch<DriverListResponse>(`/api/drivers${query ? `?${query}` : ""}`);
+  },
+
+  driverDossier: (driverRef: string) =>
+    apiFetch<DriverDossierResponse>(`/api/drivers/${encodeURIComponent(driverRef)}`),
 };

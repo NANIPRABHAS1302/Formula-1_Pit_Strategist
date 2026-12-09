@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Activity, Compass, Cpu, Eye, Flag, Gauge, Layers, Trophy, Wind } from "lucide-react";
+import { Activity, Compass, Cpu, Eye, Flag, Gauge, Layers, Trophy, Users, Wind } from "lucide-react";
 import { api } from "@/lib/api";
 
 const NAV_ITEMS = [
@@ -15,6 +15,7 @@ const NAV_ITEMS = [
   { href: "/vision", label: "Vision CV", icon: Eye },
   { href: "/planner", label: "Next Race", icon: Compass },
   { href: "/constructors", label: "Constructors", icon: Trophy },
+  { href: "/drivers", label: "Drivers", icon: Users },
 ];
 
 export function Navbar() {
@@ -58,7 +59,10 @@ export function Navbar() {
 
         <nav className="flex items-center gap-1 overflow-x-auto">
           {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
-            const active = pathname === href;
+            const active =
+              href === "/"
+                ? pathname === "/"
+                : pathname === href || pathname.startsWith(`${href}/`);
             return (
               <Link
                 key={href}

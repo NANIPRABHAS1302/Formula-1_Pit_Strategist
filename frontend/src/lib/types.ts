@@ -477,3 +477,147 @@ export interface VisionEvalResponse {
   unobservables: { quantity: string; reason: string }[];
   honest_limitations: string[];
 }
+
+export interface StrengthAxisPoint {
+  axis: string;
+  score: number;
+  field_avg: number;
+}
+
+export interface DriverStrengthIndex {
+  qualifying_pace: number;
+  racecraft: number;
+  consistency: number;
+  peak_dominance: number;
+  longevity_adaptability: number;
+  overall_index: number;
+  axes: StrengthAxisPoint[];
+}
+
+export interface ConstructorLineageItem {
+  constructor_ref: string;
+  constructor_name: string;
+  color: string;
+  start_year: number;
+  end_year: number;
+  years_label: string;
+  starts: number;
+  wins: number;
+  podiums: number;
+  championships: number;
+}
+
+export type CareerMilestoneCategory =
+  | "debut"
+  | "first_podium"
+  | "first_win"
+  | "transfer"
+  | "championship"
+  | "milestone"
+  | "final_race";
+
+export interface CareerMilestone {
+  year: number;
+  date: string;
+  round: number;
+  race_name: string;
+  category: CareerMilestoneCategory;
+  title: string;
+  detail: string;
+  constructor_name: string;
+}
+
+export interface TacticalStrategyProfile {
+  archetype: string;
+  tags: string[];
+  quali_vs_race_delta: number;
+  summary: string;
+  strengths: string[];
+  strategy_notes: string[];
+}
+
+export interface DriverSummary {
+  driver_ref: string;
+  full_name: string;
+  forename: string;
+  surname: string;
+  code: string | null;
+  nationality: string;
+  permanent_number: number | null;
+  display_number: number | null;
+  first_year: number;
+  last_year: number;
+  active_years: string;
+  seasons_active: number;
+  decades: string[];
+  championships: number;
+  championship_years: number[];
+  wins: number;
+  podiums: number;
+  pole_positions: number;
+  fastest_laps: number;
+  total_starts: number;
+  avg_grid_to_finish_gain: number;
+  primary_constructor: string;
+  primary_constructor_ref: string;
+  primary_color: string;
+  constructors_driven: string[];
+  overall_index: number;
+  tactical_tags: string[];
+}
+
+export interface DriverDirectoryFilters {
+  decades: string[];
+  nationalities: string[];
+  constructors: string[];
+}
+
+export interface DriverListResponse {
+  total: number;
+  limit: number;
+  offset: number;
+  data_source: string;
+  filters: DriverDirectoryFilters;
+  drivers: DriverSummary[];
+}
+
+export interface DriverDossierResponse {
+  driver_ref: string;
+  full_name: string;
+  forename: string;
+  surname: string;
+  code: string | null;
+  nationality: string;
+  dob: string | null;
+  url: string | null;
+  permanent_number: number | null;
+  display_number: number | null;
+  first_year: number;
+  last_year: number;
+  active_years: string;
+  seasons_active: number;
+  decades: string[];
+  championships: number;
+  championship_years: number[];
+  wins: number;
+  podiums: number;
+  pole_positions: number;
+  fastest_laps: number;
+  total_starts: number;
+  total_points: number;
+  avg_grid_to_finish_gain: number;
+  avg_qualifying_pos: number | null;
+  avg_finish_pos: number | null;
+  finish_rate_pct: number;
+  non_mech_finish_rate_pct: number;
+  primary_constructor: string;
+  primary_constructor_ref: string;
+  primary_color: string;
+  constructors_driven: string[];
+  constructor_refs_driven: string[];
+  strength_index: DriverStrengthIndex;
+  constructor_lineage: ConstructorLineageItem[];
+  career_timeline: CareerMilestone[];
+  tactical_profile: TacticalStrategyProfile;
+  data_source: string;
+}

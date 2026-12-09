@@ -12,7 +12,7 @@ import yaml
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.routes import aero, constructors, optimization, predict, simulate, vision
+from app.routes import aero, constructors, drivers, optimization, predict, simulate, vision
 from app.schemas import HealthResponse
 from src.data.build_dataset import ROOT_DIR
 from src.data.sample_generator import generate_compact_sample
@@ -92,6 +92,7 @@ app.add_middleware(
 app.include_router(predict.router)
 app.include_router(simulate.router)
 app.include_router(constructors.router)
+app.include_router(drivers.router)
 app.include_router(aero.router)
 app.include_router(optimization.router)
 app.include_router(vision.router)

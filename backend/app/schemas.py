@@ -178,3 +178,151 @@ class VisionAnalyzeRequest(BaseModel):
     era: Literal["2018-2025", "2022-2025", "2026"] = "2026"
     quality_threshold: float = Field(default=0.52, ge=0.1, le=0.95)
     include_preview: bool = True
+
+
+# ---------------------------------------------------------------------------
+# Historical Driver Archive (1950-2026)
+# ---------------------------------------------------------------------------
+
+
+class StrengthAxisPoint(BaseModel):
+    axis: str
+    score: float = Field(ge=0.0, le=100.0)
+    field_avg: float = Field(ge=0.0, le=100.0)
+
+
+class DriverStrengthIndex(BaseModel):
+    qualifying_pace: float = Field(ge=0.0, le=100.0)
+    racecraft: float = Field(ge=0.0, le=100.0)
+    consistency: float = Field(ge=0.0, le=100.0)
+    peak_dominance: float = Field(ge=0.0, le=100.0)
+    longevity_adaptability: float = Field(ge=0.0, le=100.0)
+    overall_index: float = Field(ge=0.0, le=100.0)
+    axes: list[StrengthAxisPoint]
+
+
+class ConstructorLineageItem(BaseModel):
+    constructor_ref: str
+    constructor_name: str
+    color: str
+    start_year: int
+    end_year: int
+    years_label: str
+    starts: int
+    wins: int
+    podiums: int
+    championships: int
+
+
+class CareerMilestone(BaseModel):
+    year: int
+    date: str
+    round: int
+    race_name: str
+    category: Literal[
+        "debut",
+        "first_podium",
+        "first_win",
+        "transfer",
+        "championship",
+        "milestone",
+        "final_race",
+    ]
+    title: str
+    detail: str
+    constructor_name: str
+
+
+class TacticalStrategyProfile(BaseModel):
+    archetype: str
+    tags: list[str]
+    quali_vs_race_delta: float
+    summary: str
+    strengths: list[str]
+    strategy_notes: list[str]
+
+
+class DriverSummary(BaseModel):
+    driver_ref: str
+    full_name: str
+    forename: str
+    surname: str
+    code: str | None = None
+    nationality: str
+    permanent_number: int | None = None
+    display_number: int | None = None
+    first_year: int
+    last_year: int
+    active_years: str
+    seasons_active: int
+    decades: list[str]
+    championships: int
+    championship_years: list[int]
+    wins: int
+    podiums: int
+    pole_positions: int
+    fastest_laps: int
+    total_starts: int
+    avg_grid_to_finish_gain: float
+    primary_constructor: str
+    primary_constructor_ref: str
+    primary_color: str
+    constructors_driven: list[str]
+    overall_index: float
+    tactical_tags: list[str]
+
+
+class DriverDirectoryFilters(BaseModel):
+    decades: list[str]
+    nationalities: list[str]
+    constructors: list[str]
+
+
+class DriverListResponse(BaseModel):
+    total: int
+    limit: int
+    offset: int
+    data_source: str
+    filters: DriverDirectoryFilters
+    drivers: list[DriverSummary]
+
+
+class DriverDossierResponse(BaseModel):
+    driver_ref: str
+    full_name: str
+    forename: str
+    surname: str
+    code: str | None = None
+    nationality: str
+    dob: str | None = None
+    url: str | None = None
+    permanent_number: int | None = None
+    display_number: int | None = None
+    first_year: int
+    last_year: int
+    active_years: str
+    seasons_active: int
+    decades: list[str]
+    championships: int
+    championship_years: list[int]
+    wins: int
+    podiums: int
+    pole_positions: int
+    fastest_laps: int
+    total_starts: int
+    total_points: float
+    avg_grid_to_finish_gain: float
+    avg_qualifying_pos: float | None = None
+    avg_finish_pos: float | None = None
+    finish_rate_pct: float
+    non_mech_finish_rate_pct: float
+    primary_constructor: str
+    primary_constructor_ref: str
+    primary_color: str
+    constructors_driven: list[str]
+    constructor_refs_driven: list[str]
+    strength_index: DriverStrengthIndex
+    constructor_lineage: list[ConstructorLineageItem]
+    career_timeline: list[CareerMilestone]
+    tactical_profile: TacticalStrategyProfile
+    data_source: str
